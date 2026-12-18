@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑往生 · 激光环何时加 HIT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:#163243;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:950px;margin:auto;padding:26px 4%}section,header{border-radius:16px;padding:25px 4%;margin-bottom:18px;background:white}header{background:#102e3e;color:white}header small{letter-spacing:.15em;color:#90e6d5}header b{color:#8bedd2}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:22px;line-height:1.35}h3{font-size:17px;margin-top:1em}p:last-child{margin-bottom:0}strong{color:#006952}aside{color:#506673;font-size:14px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px;text-align:right}td,th{padding:7px 9px;border-bottom:1px solid #dfe9eb}th:first-child,td:first-child{text-align:left}th{font-size:14px;background:#edf3f4}tr.win{background:#e3f7f0;color:#005d4c;font-weight:650}.scroll{overflow:auto;margin:12px 0}button{color:#163243;background:#e9eff2;font:inherit;font-size:14px;padding:7px 13px;border:0;border-radius:9px;cursor:pointer;margin:0 5px 5px 0}button[aria-pressed=true]{background:#006955;color:white}input{width:100%;accent-color:#00795c;cursor:pointer;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.cards div{background:#f1f6f6;padding:10px 12px;border-radius:9px;font-size:14px}.cards b{font-size:24px;display:block}.note{background:#edf6f6;border-left:4px solid #008467;padding:12px 14px;margin:12px 0}code{font-size:.93em}summary{cursor:pointer;font-weight:600}#frame{font-weight:650}#events{font-size:15px}#line{width:100%;display:block}#line text{font:15px -apple-system,sans-serif;fill:#496371}details p{margin-top:10px}a{color:#026c60}footer{padding:12px 4% 24px} @media(max-width:560px){.cards{grid-template-columns:1fr 1fr}main{padding:12px 3%}section,header{padding:18px 5%}h2{font-size:20px}body{font-size:15px}}
+</style>
+<main><header><small>DDPDOJBLK　·　VERSION B　/　1P A-EX</small>
+<h1>无敌时，激光环怎样加 HIT？</h1>
+<p>入屏保护会跳过扣血，但命中标记仍会送去计分。激光计时器<b>已经为 0</b> 时，再来一次有效结算，主激光加 1 HIT，带环标记加 2 HIT。两者重叠也只走一次这架大型机的结算流程。</p></header>
+<section><h2>只差一个环标记，结果差了多少？</h2>
+<p>取 1532 号第 2532 帧末，此时主激光和环都已打中同一个主框。用同一段输入重新运行，在模拟器的临时内存中设置计时器，成对比较保留或清除环标记的结果。下表取第 2533 帧，敌机耐久均保持 3,584。</p>
+<div class="scroll"><table><thead><tr><th>测试条件</th><th>计时器</th><th>总 HIT</th><th>增分</th></tr></thead><tbody>
+<tr><td>原始回放 · 带环</td><td>24 → 23</td><td>137 → 137</td><td>0</td></tr>
+<tr><td>仅主激光</td><td>1 → 0</td><td>137 → 137</td><td>0</td></tr>
+<tr><td>带环</td><td>1 → 0</td><td>137 → 137</td><td>0</td></tr>
+<tr><td>仅主激光</td><td>0 → 27</td><td>137 → 138</td><td>+11,790</td></tr>
+<tr class="win"><td>带环</td><td>0 → 27</td><td>137 → 139</td><td>+11,790</td></tr></tbody></table></div>
+<p><strong>双倍 HIT 在这次结算里没有让当笔分数翻倍。</strong>代码重复的是 HIT 的加一操作，随后只执行一次分数累加。两组计时器初值为 1 的测试，到第 2535 帧都遇到下一次带环结算，HIT 才涨到 139。</p>
+<aside>只有第一行来自未改动的原始回放。另一次测试用 2640 号第 2522 帧的纯环接触，仅将计时器置零，第 2523 帧为 122 → 124 HIT，耐久仍为 3,584。</aside></section>
+<section><h2>原始回放里，谁加了那 1 HIT？</h2>
+<div id="buttons"><button id="s2640">2640 号 · 连续 12 次</button><button id="s1532">1532 号 · 连续 7 次</button></div>
+<p id="summary"></p>
+<svg id="line" viewBox="0 0 680 197" role="img" aria-label="激光计时器逐帧变化，橙线为所选帧"></svg>
+<label for="pos" id="frame"></label><input id="pos" type="range" min="2520" max="2548" value="2535">
+<div id="seek"></div><div class="cards" id="cards"></div>
+<div class="note" id="events" aria-live="polite"></div>
+<aside>横轴为模拟帧，折线为每帧结束时的激光计时器。拖动滑块或用方向键逐帧查看。标记写入和敌机处理相隔一帧，槽值包含每帧自然衰减。</aside>
+<h3>同一帧的执行顺序</h3>
+<p>2640 号第 2534 帧，激光环也打中了另一架耐久只剩 32 的小敌机。第 2535 帧，大型机先把计时器从 24 减到 23。随后小敌机击破分支把它重设为 30，并把 HIT 从 122 加到 123。两次写入的对象地址不同。</p>
+<p>这条原始回放在更后面的第 2883 帧，也出现过自然的带环双加。另一个目标触发激光结算，HIT 从 146 连加到 148，同帧击破再加到 149。该目标有独立处理的多个部件，不能照搬前一架大型机的节奏。</p></section>
+<section><h2>为什么上轮没看到蹭环加 HIT 的收益？</h2>
+<p>复查上轮 6,000 次尝试，有 298 次在这架大型机入屏期间至少出现一次符合条件的环接触。共记录 2,616 次对应的计时器递减，<strong>减完最低还剩 12，没有一次触发激光加 HIT。</strong>其中 283 条路线连续接触至少三次。统计按尝试计数，存在相似或重复按键。</p>
+<p>普通击破会重置共用计时器。只要旁边的小敌机频繁被击破，贴上去的时间就算很长，也可能一直等不到激光结算。反过来，若只想取得当次双倍 HIT，关键是让触发结算的那次接触带环。</p>
+<aside>沿用上轮条件。第 2450–2590 帧，主框 80 × 80，中心 Y 从 −40 到 4，环接触时耐久 3,584，当帧未被激光扣血，下一帧同一主框仍保持该耐久并触发计时递减。未覆盖所有敌机、其他部件或出屏阶段。</aside></section>
+<section><h2>三个数值分别管什么？</h2>
+<h3>激光 HIT 计时器　<code>0x81B5DE</code></h3>
+<p>1P 共用，按有效调用递减。当前配置下，普通击破重设为 30，激光触发后重设为 27。若中间没有重置，分别要再经历 31 次、28 次有效调用才触发。对这架大型机，样本中每两帧一次。其他对象可能在一帧内触发多次。</p>
+<h3>连击槽　<code>0x81B5C0</code></h3>
+<p>已有连击时，非 Hyper 激光分支将不足 10 的槽补到 10，随后仍会自然衰减。即使这次没有加 HIT，也能保槽。1532 号第 2767 帧在另一个目标上实测，计时 11 → 10，槽 8 → 10 → 9。</p>
+<h3>Hyper 充能计时器　<code>0x81B636</code></h3>
+<p>这条路径另有充能倒计时。2640 号第 2539 帧，大型机仍在入屏保护中，充能计时器从 0 下溢后重设为 8，充能值 788 → 812，HIT 仍是 123。没有直接加 HIT 的接触也可能累积充能。</p></section>
+<section><h2>代码定位与复核</h2>
+<p>地址为本机 MAME 0.289 中主 CPU 的 68000 程序地址。表中列的是指令位置，回调日志记录的 PC 可能已前移几字节。</p>
+<div class="scroll"><table><thead><tr><th>地址</th><th style="text-align:left">本次观测的分支</th></tr></thead><tbody id="refs" style="text-align:left">
+<tr><td>2452F2 / 2454E0</td><td>环置 0x4400，主激光置 0x0400，先合入标记</td></tr>
+<tr><td>2452F8 / 2454E6</td><td>纵坐标原值 ≥ 0x6F00 跳过扣血，对应入屏中心 Y ≤ 4</td></tr>
+<tr><td>273A3A–273A68</td><td>合并这架大型机两个受击框的标记，调用一次 286096</td></tr>
+<tr><td>2860DE–2860F2</td><td>检查 1P 和激光位，进入 286876</td></tr>
+<tr><td>2868EE–2868F8</td><td>单独处理充能，再对 16 位激光计时器减一，无借位就跳过加 HIT</td></tr>
+<tr><td>28690E–28692E</td><td>本配置读取 810408 = 0、810440 = 6，重装 27</td></tr>
+<tr><td>286966–286990</td><td>检查 D1 第 6 位，0x14 加一次，0x54 加两次，HIT 用 BCD 编码</td></tr>
+<tr><td>2869AC–2869D4</td><td>循环结束后执行一次计分流程</td></tr>
+<tr><td>2869D8–286A06</td><td>非 Hyper 保槽下限 10，Hyper 分支静态下限 25</td></tr>
+<tr><td>2862FC / 2863B2</td><td>普通击破重设计时器，再经击破分支更新 HIT</td></tr>
+</tbody></table></div>
+<details><summary>适用范围与验证方式</summary><p>原始 1532、2640 号 INP 分别从投币启动，核对第 1443–3534 帧的分数、HIT、连击槽和充能，每条 2,092 帧均一致。两条原始回放只读。8 条临界值测试均使用一次性模拟器进程，改动仅在内存内生效，未计入训练。清除标记的测试只清主框 0x4000 位，保留主激光位。</p><p>仅验证黑版 B、1P A-EX、已有有效连击、非 Hyper 的这条逻辑。首笔待结算、断连、特殊阶段及 Hyper 另有分支。MAME 提示保护芯片转储不完整，未用实机对照。临界值测试验证了程序行为，没有证明能用正常按键在这个窗口达到该状态。</p></details>
+</section></main>
+<script>
+const data={"1532": [[26, 136, 46, 3584, 840, "主激光接触大型机。"], [29, 137, 55, 3584, 844, "其他敌机重设计时器 26 → 30。其他敌机击破，HIT 136 → 137。大型机计时递减 30 → 29。"], [29, 137, 54, 3584, 844, "主激光接触大型机。"], [28, 137, 53, 3584, 844, "大型机计时递减 29 → 28。"], [28, 137, 52, 3584, 844, "主激光接触大型机。"], [27, 137, 51, 3584, 844, "大型机计时递减 28 → 27。"], [27, 137, 50, 3584, 844, "主激光接触大型机。"], [26, 137, 49, 3584, 844, "大型机计时递减 27 → 26。"], [26, 137, 48, 3584, 844, "主激光接触大型机。"], [25, 137, 47, 3584, 868, "激光充能 844 → 868。大型机计时递减 26 → 25。"], [25, 137, 46, 3584, 868, "主激光接触大型机。"], [24, 137, 45, 3584, 868, "大型机计时递减 25 → 24。"], [24, 137, 44, 3584, 868, "环接触大型机。主激光接触大型机。"], [23, 137, 43, 3584, 868, "大型机计时递减 24 → 23。"], [23, 137, 42, 3584, 868, "环接触大型机。主激光接触大型机。"], [22, 137, 41, 3584, 868, "大型机计时递减 23 → 22。"], [22, 137, 40, 3584, 868, "环接触大型机。主激光接触大型机。"], [21, 137, 39, 3584, 868, "大型机计时递减 22 → 21。"], [21, 137, 38, 3584, 868, "环接触大型机。主激光接触大型机。"], [20, 137, 37, 3584, 868, "大型机计时递减 21 → 20。"], [20, 137, 36, 3584, 868, "环接触大型机。主激光接触大型机。"], [19, 137, 35, 3584, 868, "大型机计时递减 20 → 19。"], [19, 137, 34, 3584, 868, "环接触大型机。主激光接触大型机。"], [18, 137, 33, 3584, 868, "大型机计时递减 19 → 18。"], [18, 137, 32, 3584, 868, "环接触大型机。主激光接触大型机。"], [17, 137, 31, 3584, 868, "大型机计时递减 18 → 17。"], [17, 137, 30, 3260, 868, "环接触大型机。耐久从 3584 减到 3422。主激光接触大型机。耐久从 3422 减到 3260。"], [16, 137, 29, 3260, 892, "激光充能 868 → 892。大型机计时递减 17 → 16。"], [16, 137, 28, 2936, 892, "环接触大型机。耐久从 3260 减到 3098。主激光接触大型机。耐久从 3098 减到 2936。"]], "2640": [[30, 122, 44, 3584, 788, ""], [30, 122, 43, 3584, 788, ""], [30, 122, 42, 3584, 788, "环接触大型机。"], [29, 122, 41, 3584, 788, "大型机计时递减 30 → 29。"], [29, 122, 40, 3584, 788, "环接触大型机。"], [28, 122, 39, 3584, 788, "大型机计时递减 29 → 28。"], [28, 122, 38, 3584, 788, "环接触大型机。"], [27, 122, 37, 3584, 788, "大型机计时递减 28 → 27。"], [27, 122, 36, 3584, 788, "环接触大型机。"], [26, 122, 35, 3584, 788, "大型机计时递减 27 → 26。"], [26, 122, 34, 3584, 788, "环接触大型机。"], [25, 122, 33, 3584, 788, "大型机计时递减 26 → 25。"], [25, 122, 32, 3584, 788, "环接触大型机。"], [24, 122, 31, 3584, 788, "大型机计时递减 25 → 24。"], [24, 122, 30, 3584, 788, "环接触大型机。"], [30, 123, 49, 3584, 788, "大型机计时递减 24 → 23。其他敌机重设计时器 23 → 30。其他敌机击破，HIT 122 → 123。"], [30, 123, 48, 3584, 788, "环接触大型机。"], [29, 123, 47, 3584, 788, "大型机计时递减 30 → 29。"], [29, 123, 46, 3584, 788, "环接触大型机。"], [28, 123, 45, 3584, 812, "激光充能 788 → 812。大型机计时递减 29 → 28。"], [28, 123, 44, 3584, 812, "环接触大型机。"], [27, 123, 43, 3584, 812, "大型机计时递减 28 → 27。"], [27, 123, 42, 3584, 812, "环接触大型机。"], [26, 123, 41, 3584, 812, "大型机计时递减 27 → 26。"], [26, 123, 40, 3584, 812, "环接触大型机。"], [25, 123, 39, 3584, 812, "大型机计时递减 26 → 25。"], [25, 123, 38, 3422, 812, "环接触大型机。耐久从 3584 减到 3422。"], [24, 123, 37, 3260, 812, "大型机计时递减 25 → 24。"], [24, 123, 36, 2936, 812, "环接触大型机。耐久从 3260 减到 3098。主激光接触大型机。耐久从 3098 减到 2936。"]]},el=id=>document.getElementById(id),pos=el('pos');let id;
+function draw(){
+ const t=+pos.value,rows=data[id],r=rows[t-2520],x=i=>44+21.8*i,y=v=>164-v*4.45;
+ el('frame').textContent='第 '+t+' 帧　·　激光计时器 '+r[0];
+ el('cards').innerHTML=['总 HIT','连击槽','目标耐久','Hyper 充能'].map((k,i)=>'<div>'+k+'<b>'+r[i+1].toLocaleString('en-US')+'</b></div>').join('');
+ el('events').textContent=r[5]||'这帧没有记录到目标碰撞或激光计时结算。';
+ let s=[0,10,20,30].map(v=>'<path stroke="#dce5e7" d="M44 '+y(v)+'H655"/><text x="13" y="'+(y(v)+5)+'">'+v+'</text>').join('');
+ s+=[0,5,10,15,20,25,28].map(i=>'<text text-anchor="middle" x="'+x(i)+'" y="187">'+(2520+i)+'</text>').join('');
+ s+='<path stroke="#d16b27" stroke-width="2" d="M'+x(t-2520)+' 10V164"/><polyline stroke="#007567" stroke-width="3" fill="none" points="'+rows.map((a,i)=>x(i)+','+y(a[0])).join(' ')+'"/><circle fill="#d16b27" r="6" cx="'+x(t-2520)+'" cy="'+y(r[0])+'"/>';
+ el('line').innerHTML=s
+}
+function select(j){id=j;for(let k of [2640,1532])el('s'+k).setAttribute('aria-pressed',k===j)
+ el('summary').textContent=j===2640?'12 次环接触。总 HIT 从 122 到 123，增加的 1 HIT 来自小敌机。':'7 次环与主激光重叠。计时器从 24 减到 17，总 HIT 始终为 137。';
+ el('seek').replaceChildren();for(let [n,l] of [[j===2640?2522:2532,'首次环接触'],[2535,'第 2535 帧'],[2539,'第 2539 帧'],[2546,'开始扣血']]){let b=document.createElement('button');b.textContent=l;b.onclick=()=>{pos.value=n;draw()};el('seek').append(b)}
+ pos.value=j===2640?2535:2533;draw()
+}
+pos.oninput=draw;el('s2640').onclick=()=>select(2640);el('s1532').onclick=()=>select(1532);select(2640)
+</script></html>

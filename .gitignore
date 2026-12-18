@@ -37,3 +37,6 @@ __pycache__/
 /bench/
 .DS_Store
 Thumbs.db
+/stage1/runs/
+/stage1/testing/
+/stage1/checks/
